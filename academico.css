@@ -1,0 +1,215 @@
+.acActions,.acTop,.acPickerFoot,#acSources,.acChip,.acLabel,.acNav,.acHeading,.acReadRow,.acSwitch,.acYearBar,#acDock,#acPicker #acResults button{display:flex;align-items:center}
+.acActions{gap:7px;flex-shrink:0}
+.cardTop{gap:6px}
+.acToggle{position:relative;z-index:1;color:var(--green);font-size:.8rem;padding:7px 8px;border-radius:8px;gap:5px}
+.acToggle .ico{width:16px;height:16px}
+.acToggle:hover,.acToggle[aria-pressed=true],#acResults button[aria-pressed=true]{background:var(--soft);color:var(--deep)}
+.acToggle:disabled,#acPicker button:disabled,.acSwitch button:disabled{opacity:.5}
+.pinCard .acToggle{margin-top:5px;justify-self:start;background:var(--green);color:white;padding:8px 12px;font-size:.89rem}
+.pinCard .acToggle[aria-pressed=true]{background:var(--soft);color:var(--green)}
+.pinCard .compareAction{margin:2px 0;background:white;color:var(--green);padding:4px 0;font-size:.8rem}
+.actions{flex-wrap:wrap}
+#acDock{position:fixed;bottom:max(18px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:2100;color:white;background:var(--deep);border-radius:14px;box-shadow:0 6px 24px #0a352c42;padding:4px;white-space:nowrap}
+#acDock button{padding:9px 14px;min-height:42px;border-radius:10px;font-size:.94rem}
+#acDock button:hover{background:#ffffff22}
+#acDock #acClear{padding:9px;border-left:1px solid #ffffff40}
+#acDock .ico{width:18px;height:18px}
+body:has(#acDock:not([hidden])) footer{padding-bottom:76px}
+body:has(#acDock:not([hidden])) #toast{bottom:86px}
+#acFromZone{margin-left:auto}
+#academic{width:100%;max-width:none;height:100dvh;max-height:none;margin:0;inset:0;background:var(--bg);padding:0;border-radius:0;overflow:auto;font-variant-numeric:tabular-nums;--g:clamp(12px,2.2vw,40px)}
+#academic[open]{display:flex;flex-direction:column}
+#academic>*{flex-shrink:0}
+.acTop,.acHeading,.acReadRow,.acPickerFoot{justify-content:space-between;gap:12px}
+.acTop,.acNav,#acSchools{background:white;padding-inline:var(--g)}
+.acTop{padding-block:12px}
+.acTop #acTitle{gap:10px;padding:0;font-size:1.35rem;letter-spacing:-.035em}
+.acTop .ico{color:var(--green)}
+.acBack,#acEdit{padding:9px 13px;border-radius:10px;background:var(--soft);color:var(--green);font-size:.88rem}
+.acBack .ico{width:16px}
+#acSchools{display:flex;gap:10px;padding-bottom:10px}
+.acChip{background:#f7f9f8;gap:10px;min-width:0;padding:9px 10px;border-radius:11px;flex:1 1 0;border:1px solid #e2eae6}
+.acChip>div{min-width:0;flex:1}
+.acMark{background:var(--tone);color:white;font-size:.84rem;font-weight:750;flex-shrink:0;display:inline-grid;place-items:center;width:27px;height:27px;border-radius:9px}
+.acChip strong,.acChip small,#acResults small,#acResults strong{display:block;line-height:1.35;overflow-wrap:anywhere}
+.acChip strong{font-size:.9rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.acChip small,#acResults small{color:var(--muted);font-size:.755rem;margin-top:2px}
+.acChip button{flex-shrink:0;color:var(--muted);width:26px;height:30px}
+.acChip button:hover{color:#a43424}
+.acChip .ico{width:16px}
+#acEdit{white-space:nowrap;flex-shrink:0}
+.acNav{gap:24px;border-bottom:1px solid var(--line)}
+.acNav button{color:var(--muted);font-size:.94rem;padding:9px 1px;border-bottom:3px solid transparent}
+.acNav [aria-pressed=true]{border-color:var(--green);color:var(--green);font-weight:750}
+.acFilters{display:flex;align-items:end;padding:13px var(--g);gap:12px}
+.acFilters>label{font-size:.835rem;font-weight:640;color:var(--deep);min-width:0;flex:1.1}
+.acFilters #acRefLabel{flex:2.15}
+.acFilters select{margin-top:3px;height:38px;padding:0 27px 0 10px;background-position:right 7px center;font-size:.875rem;font-weight:540;text-overflow:ellipsis}
+.acFilters .examFields{flex:4.8;grid-template-columns:minmax(102px,1fr) minmax(112px,1.1fr) minmax(142px,2fr);gap:12px}
+.acFilters .admissionFields{grid-template-columns:minmax(112px,1fr) minmax(158px,2fr);flex:3.9}
+#acFields.acNoSubject{grid-template-columns:1fr 1fr;flex:2}
+#acFields.acNoSubject.admissionFields{grid-template-columns:1fr;flex:1.1}
+#acStatus:not(:empty){padding:20px var(--g)}
+#acBody{display:grid;gap:14px;padding-inline:var(--g)}
+.acEvo{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(330px,1fr);gap:14px}
+.acPanel{min-width:0;background:white;border-radius:15px;border:1px solid var(--line);overflow:hidden}
+.acHeading{padding:14px 17px 10px}
+#academic .acHeading h3{margin:0;font-size:1rem;letter-spacing:-.02em}
+.acHeading>span,.acLegend,.acExplain,#acMethod{font-size:.81rem;line-height:1.43;color:var(--muted)}
+.acLegend{padding:0 17px 10px}
+.acSwitch,#acSources{padding:3px;background:#eff3f0;gap:2px;border-radius:9px}
+.acSwitch button,#acSources button,.acYearBar button{padding:6px 11px;color:var(--muted);font-size:.8rem;border-radius:7px}
+.acSwitch button[aria-pressed=true],#acSources button[aria-pressed=true]{background:white;color:var(--green);box-shadow:0 1px 4px #0f382425}
+#acPlot{height:clamp(165px,26vh,330px);margin:0 12px;cursor:crosshair}
+#acPlot text{font-size:12px;fill:#53685f}
+.acYearBar{justify-content:space-between;margin:0 10px 12px 30px;overflow-x:auto;gap:3px}
+.acYearBar button{min-width:45px;padding-inline:7px;flex-shrink:0}
+.acYearBar button:only-child{margin:auto}
+.acYearBar button:hover,.acYearBar button[aria-pressed=true]{background:var(--soft);color:var(--deep)}
+.acYearBar button[aria-pressed=true]{font-weight:800}
+.acReadRow{padding:12px 16px;border-top:1px solid #e9efeb;font-size:.87rem}
+.acReadRow>div:last-child{flex-shrink:0;text-align:right}
+.acReadRow strong,.acReadRow strong small,.acReadRow>div:last-child>span,#acBody td small{display:block}
+.acReadRow strong{font-size:1.1rem}
+.acReadRow strong small,.acReadRow>div:last-child>span,#acBody td small{color:var(--muted);font-size:.75rem;font-weight:500}
+.acLabel{gap:8px;text-align:left;font-weight:640;overflow-wrap:anywhere;line-height:1.28}
+.acLabel .acMark{width:23px;height:23px;font-size:.76rem;border-radius:7px}
+.acBlank{padding:28px 10px;text-align:center;color:var(--muted)}
+.acScroll{overflow:auto}
+#acBody table{border-collapse:separate;border-spacing:0;font-size:.85rem;margin:0;width:100%}
+#acBody td,#acBody th{border:0;border-top:1px solid #e7eeea;padding:9px 15px;vertical-align:middle;text-align:right;white-space:nowrap}
+#acBody th{background:#f4f8f5;color:#526860;font-size:.78rem;font-weight:630}
+#acBody tr>:first-child{position:sticky;left:0;z-index:1;text-align:left;min-width:155px;max-width:300px;white-space:normal;box-shadow:1px 0 0 #e7eeea}
+#acBody td:first-child{background:white}
+#acBody tr:hover td{background:#f5faf7}
+#acBody .acMatrix td:not(:first-child){padding:5px;width:1%}
+#acBody .acMatrix td,#acBody .acMatrix th{text-align:center}
+#acBody .acMatrix tr>:first-child{text-align:left;font-weight:600}
+#acBody .acMatrix button{width:100%;min-width:89px;padding:12px 8px;color:var(--tone);background:color-mix(in srgb,var(--tone) 9%,white);border-radius:8px;font-size:.88rem}
+#acBody .acMatrix button[aria-pressed=true],#acBody .acMatrix button:hover{box-shadow:inset 0 0 0 2px var(--tone)}
+.acExplain{padding:13px 17px;border-top:1px solid var(--line)}
+#acMethod{padding:13px var(--g) 17px;font-size:.76rem}
+#acPicker{padding:24px;width:min(590px,94vw)}
+#acPicker h2{font-size:1.4rem;padding-right:33px}
+#acPicker .note{margin:6px 0 14px}
+#acChosen{display:flex;flex-wrap:wrap;gap:5px}
+#acChosen .acChip{flex:0 1 auto;max-width:100%;padding:3px 6px}
+#acChosen small{display:none}
+#acChosen .acChip strong{font-size:.79rem}
+#acChosen .acMark{width:22px;height:22px;border-radius:6px;font-size:.73rem}
+#acSearch{width:100%;border:1px solid #c8d6cf;border-radius:10px;padding:10px 14px;margin:10px 0}
+#acSources{width:fit-content;margin-bottom:8px}
+#acResults{max-height:34dvh;overflow-y:auto;border-block:1px solid var(--line)}
+#acPicker #acResults button{width:100%;gap:10px;padding:10px;text-align:left;justify-content:space-between;border-bottom:1px solid var(--line)}
+#acResults button:hover:not(:disabled){background:var(--soft)}
+#acResults button strong{font-size:.9rem}
+#acResults b{font-size:1.25rem;color:var(--green)}
+.acPickerFoot{padding-top:12px;color:var(--muted);font-size:.82rem}
+.acPickerFoot .primary{padding:10px 18px}
+@media(max-width:1050px){
+  .acFilters{gap:8px;flex-wrap:wrap}
+  .acFilters #acFields{gap:7px;flex:4}
+  .acFilters #acRefLabel{flex:1 0 100%}
+  .acEvo{grid-template-columns:minmax(0,1.7fr) minmax(290px,1fr)}
+  #acSchools{flex-wrap:wrap}
+  .acChip{flex:1 1 28%}
+  .acHeading{flex-wrap:wrap;gap:6px}
+  #acBody td,#acBody th{padding:8px}
+  .header nav{gap:17px}
+}
+@media(max-width:840px){
+  .header #explore{display:none}
+  .acEvo{grid-template-columns:100%}
+  #acSchools .acChip{flex-basis:40%}
+  .acFilters{display:grid;grid-template-columns:1fr 1fr}
+  #acFields,#acRefLabel{grid-column:1/-1}
+  .acFilters>label:nth-child(3){grid-area:1/2}
+  .acTop{position:sticky;top:0;z-index:3}
+  .acTop #acTitle{font-size:1.13rem}
+  #acBody .acMatrix button{min-width:73px}
+  #acBody tr>:first-child{min-width:120px;max-width:175px}
+  #acBody td,#acBody th{font-size:.78rem}
+}
+@media(max-width:650px){
+  #saved{font-size:0;gap:2px}
+  .header nav{gap:12px}
+  .acTop #acTitle{font-size:1rem}
+  .acTop #acTitle>.ico{display:none}
+  .acBack{padding:8px;font-size:.8rem;gap:3px}
+  .acNav{justify-content:space-between;gap:6px}
+  .acNav button{font-size:.84rem}
+  #academic{--g:10px}
+  #acSchools{gap:5px;padding-bottom:4px}
+  #acSchools .acChip{padding:5px;gap:5px;flex-basis:100%}
+  .acChip small{display:none}
+  #acEdit{padding:6px 10px;font-size:.81rem}
+  .acChip .acMark{height:23px;width:23px;font-size:.74rem}
+  .acChip strong{font-size:.83rem}
+  .acFilters{padding-block:9px}
+  #acFields:not(.admissionFields){grid-template-columns:1fr 1fr}
+  #acFields:not(.admissionFields) label:last-child{grid-column:1/-1}
+  #acFields.admissionFields{grid-template-columns:1fr 1.8fr}
+  .acHeading,.acReadRow{padding:10px 11px}
+  .acLegend{padding-inline:11px}
+  .acFilters select{font-size:.82rem}
+  .acHeading h3{width:100%}
+  .acReadRow{font-size:.8rem}
+  #acBody tr>:first-child{min-width:100px;max-width:126px}
+  .acLabel{gap:5px;font-size:.8rem}
+  #acPicker{padding:17px}
+  .cmpHeader{flex-wrap:wrap}
+  .cmpHeader>div{width:100%}
+  #acFromZone{margin:0}
+  #acPicker input{font-size:1rem}
+  .acActions .acToggle{font-size:.75rem;padding-inline:4px}
+  .acActions .acToggle .ico{display:none}
+}
+@media(max-width:420px){
+  .header #openAcademic .ico{display:none}
+  .header nav{gap:8px}
+  .header .logo{font-size:1.12rem}
+  .header .logo img{width:28px;margin-right:4px}
+  #academic .acNav button{font-size:.8rem}
+}
+.acPair,.acAdvantage{display:flex;gap:7px;align-items:center;justify-content:flex-end}
+.acPair .acMark,.acAdvantage .acMark,#acBody td>.acMark{width:21px;height:21px;font-size:.74rem;border-radius:6px}
+.acAdvantage i{height:8px;width:clamp(45px,10vw,180px);border-radius:10px;background:linear-gradient(to right,var(--tone) var(--fill),#eaf0ed var(--fill))}
+#acPlot svg{display:block}
+#acPlot.acCrowded+.acYearBar{margin-inline:10px;justify-content:center;flex-wrap:wrap}
+#acBody .acMatrix td:not(:first-child){width:auto}
+#acBody .acMatrix tr>:first-child{width:26%}
+#acBody .acMatrix button{width:100%;min-width:74px}
+#acBody .acMatrix td:not(:first-child),#acBody .acMatrix th:not(:first-child){padding:4px}
+#acBody .acMatrix thead th{height:36px}
+#acBody .acMatrix button{padding-block:9px}
+#acBody .acReadRow>div:last-child strong small{margin-top:2px}
+@media(min-width:841px){
+  .acTop{padding-block:8px}
+  .acFilters{padding-block:10px}
+  #acBody .acHistory td{padding-block:6px}
+  #acSchools .acChip small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #acBody .acReadRow{padding:10px 14px}
+  #acBody .acReadRow strong small{display:inline;font-size:.73rem;margin-left:9px;font-weight:480}
+  #acBody .acReadRow strong{font-size:1.05rem}
+  #acBody .acHistory td small{display:inline;margin-left:8px}
+  .acHeading{padding-block:11px 8px}
+}
+@media(max-width:650px){
+  #acSchools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  #acSchools .acChip{gap:4px;padding:4px 6px}
+  #acSchools .acChip button{width:23px}
+  #acSchools .acChip strong{font-size:.75rem;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+  #acSchools .acChip small{display:none}
+  #acFields.admissionFields label:last-child{grid-column:auto}
+  .acFilters #acFields.acNoSubject.admissionFields{grid-template-columns:1fr}
+  #acEdit{min-height:33px;grid-column-end:-1}
+  .acMatrix .acScroll{max-height:360px}
+  .acMatrix .acScroll th{position:sticky;top:0;z-index:2}
+  .acMatrix .acScroll thead tr>:first-child{z-index:3!important}
+  .acAdvantage i{display:none}
+  #acBody .acMatrix button{font-size:.78rem;min-width:63px;padding:12px 4px}
+  #acBody .acMatrix tr>:first-child{width:98px;min-width:98px;font-size:.76rem}
+  #acBody .acMatrix td:not(:first-child){padding:3px}
+}
+@media(max-width:360px){.header .logo img{display:none}#acSchools .acChip strong{font-size:.71rem}.acFilters #acFields.admissionFields{grid-template-columns:1fr 1.3fr}}
+#acFollow{margin:14px 16px 18px;font-size:.85rem;text-align:left}

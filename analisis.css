@@ -1,0 +1,50 @@
+.acFilters [hidden]{display:none!important}
+#acBody .acRanks th small,.costList small,.costDetail small{display:block;color:var(--muted);font-weight:480;font-size:.75rem;margin-top:2px}
+.acRanks tbody b{font-size:.95rem}
+.acYearBar button{line-height:1.35}
+.costSettings{display:grid;align-items:end;grid-template-columns:minmax(0,2fr) auto minmax(165px,1fr) minmax(165px,1fr);gap:12px;padding:11px 16px}
+.costSettings label{min-width:0;font-size:.83rem;color:var(--deep);font-weight:640}
+.costSettings select{display:block;margin-top:4px;height:38px;text-overflow:ellipsis;font-size:.87rem;font-weight:500;padding-block:0}
+#acPickPoint{height:38px}
+#costPlot{height:clamp(245px,30vh,335px);margin:0 12px 5px}
+#costPlot svg{fill:#53685f;font-size:12px}
+#costPlot [data-point]{cursor:pointer}
+#costPlot circle[data-point]:hover{opacity:1;stroke:var(--deep);stroke-width:2px}
+.costDetail{background:#f5f8f6;border-radius:10px;margin:0 14px;padding:10px 12px;font-size:.87rem}
+.costDetail>div:not(.acLabel){display:flex;align-items:center;gap:8px 15px;flex-wrap:wrap;margin-top:7px;font-size:.8rem}
+.costDetail b,.costList b{color:var(--green);font-size:1rem}
+.costDetail button{font-size:.83rem;margin-top:7px}
+.costList{max-height:clamp(150px,19vh,250px);overflow:auto}
+.costList button{display:flex;width:100%;justify-content:space-between;align-items:center;text-align:left;gap:12px;border-top:1px solid #e9efeb;padding:8px 16px;font-size:.81rem;line-height:1.3}
+.costList button:hover,.costList button[aria-pressed=true]{background:var(--soft)}
+#acLocation{width:min(720px,94vw);padding:20px}
+#acLocationMap{height:min(52dvh,520px);margin-top:14px;border-radius:12px;background:#e7efed}
+.acOrigin{display:grid;place-items:center;background:white;border-radius:50%;border:2px solid var(--deep);color:var(--deep);box-shadow:0 1px 8px #143e4644}
+.acOrigin .ico{width:18px;height:18px}
+.acMapSchool{pointer-events:none}
+.acMapSchool .acMark{outline:2px solid white}
+@media(max-width:900px){
+  .acNav{gap:9px;justify-content:space-between}
+  .acNav button{font-size:.84rem}
+  .costSettings{grid-template-columns:minmax(0,1fr) auto;gap:8px;padding:10px}
+}
+@media(max-width:710px){
+  .acNav{display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:0 4px}
+  .acNav button{padding:8px 0;font-size:clamp(.72rem,3.25vw,.84rem)}
+  .acYearBar{margin-inline:6px}
+  .acYearBar button{padding-inline:4px;line-height:1.4;font-size:.75rem}
+  #costPlot{margin-inline:4px}
+  #costPlot svg{font-size:11px}
+  .costSettings{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .costSettings select{padding-left:6px;padding-right:24px;background-position:right 5px center;font-size:.79rem}
+  .costSettings label,#acPickPoint{font-size:.77rem}
+  #acLocation{padding:14px}
+  #acLocation .acPickerFoot{gap:10px}
+  #acLocation button{font-size:.8rem}
+}
+#acOrder{width:auto;padding:5px 23px 5px 8px;background-position:right 5px center;font-size:.78rem;height:32px}
+#acBody td:first-child small:not(:empty){margin-top:5px;line-height:1.4}
+.costDetail small:not(:first-child){line-height:1.4}
+#costPlot{position:relative}
+#costPlot canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#costPlot svg{position:relative}

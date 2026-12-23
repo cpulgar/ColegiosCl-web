@@ -1,0 +1,69 @@
+#simceMap{display:flex;align-items:end;gap:12px 20px;padding:12px 16px;background:#f2f8f5;border-top:1px solid var(--line);flex-wrap:wrap}
+.examFields{display:grid;grid-template-columns: minmax(78px,.75fr) minmax(107px,1fr) minmax(0,2fr);gap:10px;min-width:0}
+#simceControls{flex:1 1 400px;max-width:675px}
+#simceControls.admissionFields{grid-template-columns:minmax(98px,1fr) minmax(0,3fr)}
+.examFields label,.onlyScores{font-size:.835rem;font-weight:640;color:var(--deep);min-width:0}
+.examFields select{height:38px;margin-top:3px;padding:0 28px 0 10px;background-position:right 6px center;font-size:.89rem;font-weight:530;text-overflow:ellipsis}
+.onlyScores{display:flex;align-items:center;gap:8px;cursor:pointer;min-height:38px}
+#legend.scoreLegend b{width:14px;height:14px}
+#legend.scoreLegend span{font-variant-numeric:tabular-nums}
+.scorePin{display:flex;justify-content:center;align-items:start}
+.scorePin b{font:800 13px/23px DM,Arial,sans-serif;letter-spacing:-.2px;position:relative;background:var(--tone);color:white;border:2px solid white;border-radius:9px;text-align:center;min-width:37px;padding:0 4px;box-shadow:0 2px 5px #10251e55}
+.scorePin b:after{content:"";position:absolute;bottom:-6px;left:calc(50% - 4px);width:8px;height:8px;border-right:2px solid white;border-bottom:2px solid white;transform:rotate(45deg);background:var(--tone)}
+.scorePin:hover b,.scorePin:focus-visible b{scale:1.1}
+.cardScore{font-size:.82rem;color:var(--muted);margin:7px 0}
+.cardScore strong{display:block;color:var(--green)}
+.examSummary{display:flex;align-items:center;justify-content:space-between;gap:10px;border-radius:12px;padding:12px 15px;background:#eaf5ef;color:var(--deep);margin-top:14px}
+.examSummary span{display:block;font-size:.875rem;line-height:1.3}
+.examSummary b{font-size:1.8rem;letter-spacing:-1px;white-space:nowrap;line-height:1.2}
+.examSummary small{font-size:.9rem;letter-spacing:0}
+.examSummary>strong{font-size:.92rem;white-space:nowrap}
+.examChart{position:relative;display:flex;gap:3px;overflow:auto;padding:10px 0 6px;scrollbar-width:thin;scrollbar-color:#9ebeb1 #f3f7f5}
+.examChart button{flex:1 0 51px;border-radius:8px;flex-direction:column;height:125px;justify-content:flex-end;gap:3px;color:var(--muted);font-size:.79rem;padding:6px 0;font-variant-numeric:tabular-nums}
+.examChart button:focus-visible{outline-offset:-3px}
+.examChart span{font-size:.81rem;color:var(--deep);font-weight:700}
+.examChart i{display:block;background:#abd5c3;border-radius:4px 4px 0 0;width:min(65%,36px)}
+.examChart button:hover,.examChart [aria-pressed=true]{background:#eef6f2;color:var(--deep)}
+.examChart [aria-pressed=true] i{background:var(--green)}
+.examChart button:hover i{background:#399476}
+@media(max-width:730px){
+  #simceMap{padding:10px 12px;gap:6px}
+  .onlyScores{min-height:28px}
+  .examFields{gap:7px;grid-template-columns:76px 1fr minmax(0,1.3fr)}
+  .examFields select{font-size:.835rem;padding-left:7px;padding-right:21px;background-position:right 3px center}
+}
+@media(max-width:460px){
+  .examFields{grid-template-columns:1fr 1.5fr}
+  .examFields label:last-child{grid-column:1/-1}
+  #simceControls.admissionFields{grid-template-columns:1fr}
+  .examSummary{padding:10px}.examSummary b{font-size:1.5rem}
+  .examSummary span{font-size:.81rem}
+}
+@media(max-height:490px) and (orientation:landscape){
+  .expanded #simceMap{padding:3px 8px;gap:8px}
+  .expanded #simceControls{flex-basis:300px}
+  .expanded .examFields label{font-size:0}
+  .expanded .examFields select{height:32px;margin:0}
+}
+#scaleNote{flex-basis:100%;font-size:.81rem;color:var(--muted)}
+.examMap{margin-top:12px;display:flex}
+.examMap .ico{width:17px;height:17px}
+.list .cardScore{grid-column:1;grid-row:3;margin:0}
+#examTabs{display:flex;background:var(--bg);padding:4px;border-radius:12px;gap:5px;margin-bottom:12px}
+#examTabs button{color:var(--muted);border-radius:9px;flex:1;min-height:35px;font-size:.91rem}
+#examTabs button[aria-pressed=true]{background:var(--green);color:white}
+#examTabs button[aria-pressed=false]:hover{background:var(--soft);color:var(--deep)}
+#admisionDetail .examFields{grid-template-columns:90px 102px minmax(0,1fr)}
+.sampleSize,.byBranch{font-size:.85rem;margin:9px 0 0;color:var(--muted)}
+.byBranch summary{color:var(--green);font-weight:620}
+.byBranch div{display:flex;gap:9px;justify-content:space-between;border-bottom:1px solid var(--line);padding:7px 0}
+.byBranch b{white-space:nowrap;color:var(--deep)}
+#admisionDetail .examChart button{flex-basis:59px}
+#admisionDetail .examChart i{max-width:53px}
+#admisionDetail .examSummary b{font-size:1.6rem}
+@media(max-width:495px){
+  #admisionDetail .examFields{grid-template-columns:1fr 1fr}
+  #admisionDetail .examFields label:last-child{grid-column:1/-1}
+  #admisionDetail .examSummary b{font-size:1.33rem}
+  #examTabs button{font-size:.84rem}
+}

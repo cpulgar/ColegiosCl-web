@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>ColegiosCL · Buscador de colegios de Chile</title>
+  <meta name="description" content="Consulta colegios de Chile por comuna, región, enseñanza, dependencia, mensualidad y puntajes históricos de SIMCE, PAES, PDT y PSU. Datos del Directorio Oficial del Mineduc 2026.">
+  <link rel="icon" href="assets/libro.svg">
+  <link rel="preload" href="assets/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="vendor/leaflet.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="mapa.css">
+  <link rel="stylesheet" href="simce.css">
+  <link rel="stylesheet" href="comparar.css">
+  <link rel="stylesheet" href="academico.css">
+  <link rel="stylesheet" href="analisis.css">
+  <script defer src="vendor/leaflet.js"></script>
+  <script defer src="vendor/supercluster.min.js"></script>
+  <script defer src="datos.js"></script>
+  <script defer src="direcciones.js"></script>
+  <script defer src="carga.js"></script>
+  <script defer src="simce.js"></script>
+  <script defer src="mapa.js"></script>
+  <script defer src="comparar.js"></script>
+  <script defer src="analisis.js"></script>
+  <script defer src="academico.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header><div class="wrap header">
+    <a class="logo" href="./index.html" aria-label="ColegiosCL, inicio"><img src="assets/libro.svg" alt="">Colegios<span>CL</span></a>
+    <nav aria-label="Principal">
+      <button id="explore" aria-pressed="true">Explorar colegios</button>
+      <button id="saved" aria-label="Guardados" aria-pressed="false"><i data-icon="heart"></i>Guardados <span id="badge">0</span></button>
+      <button id="openAcademic" data-open-academic><i data-icon="compare"></i>Comparar</button>
+      <button id="about" aria-label="Sobre los datos"><i data-icon="info"></i><span>Sobre los datos</span></button>
+    </nav>
+  </div></header>
+  <main>
+    <section class="hero">
+      <div class="landscape"></div>
+      <div class="wrap">
+        <h1>Encuentra tu <span>colegio<svg viewBox="0 0 180 13" aria-hidden="true"><path d="M3 9Q72 -3 176 7Q179 8 174 10Q95 4 7 13Q0 13 3 9" fill="#f7b338"/></svg></span></h1>
+        <p>Explora 12.004 colegios en las 346 comunas de Chile.</p>
+        <form role="search" id="search"><i data-icon="search"></i>
+          <input id="q" aria-label="Buscar por nombre, dirección, comuna o RBD" placeholder="Nombre, dirección, comuna o RBD" type="search" autocomplete="off" maxlength="120">
+          <button class="primary">Buscar</button>
+        </form>
+      </div>
+    </section>
+    <div class="wrap layout" id="directory">
+      <aside id="sidebar">
+        <form id="filters">
+          <div class="sideTitle"><h2><i data-icon="sliders"></i>Filtros</h2><button type="button" class="link" id="clearFilters">Limpiar</button><button class="mobile icon" id="hideFilters" aria-label="Cerrar filtros" type="button"><i data-icon="x"></i></button></div>
+          <label>Región<select id="region"><option value="">Todas las regiones</option></select></label>
+          <label>Comuna<select id="town"><option value="">Todas las comunas</option></select></label>
+          <fieldset id="types"><legend>Dependencia</legend></fieldset>
+          <label>Mensualidad<select id="price"><option value="">Todos los valores</option></select></label>
+          <label>Costo de matrícula<select id="fee"><option value="">Todos los valores</option></select></label>
+          <label>Nivel de enseñanza<select id="level"><option value="">Todos los niveles</option></select></label>
+          <label>Zona<select id="area"><option value="">Todas las zonas</option><option value="0">Urbana</option><option value="1">Rural</option></select></label>
+          <label class="check"><input type="checkbox" id="pie">Con convenio PIE</label>
+          <div class="mobile apply"><button class="primary" id="apply">Ver resultados</button></div>
+        </form>
+      </aside>
+      <section id="results" aria-label="Resultados">
+        <div class="toolbar">
+          <h2 id="count" aria-live="polite">Cargando colegios…</h2>
+          <button id="showFilters" class="mobile" aria-haspopup="dialog"><i data-icon="sliders"></i><span>Filtros</span></button>
+          <div class="switch">
+            <button aria-label="Vista de mapa" id="mapView" aria-pressed="true"><i data-icon="map"></i>Mapa</button>
+            <button aria-label="Vista de cuadrícula" id="grid" aria-pressed="false"><i data-icon="grid"></i><span>Tarjetas</span></button>
+            <button aria-label="Vista de lista" id="list" aria-pressed="false"><i data-icon="list"></i><span>Lista</span></button>
+          </div>
+        </div>
+        <div id="chips"></div>
+        <section id="atlas" aria-label="Mapa de colegios">
+          <div class="mapTools">
+            <label for="metric"><i data-icon="layers"></i>Mostrar por</label>
+            <select id="metric"></select>
+            <div class="locators">
+              <button id="locate"><i data-icon="target"></i>Mi ubicación</button>
+              <button id="mark" aria-pressed="false"><i data-icon="pin"></i><span>Marcar punto</span></button>
+            </div>
+          </div>
+          <div id="simceMap" hidden>
+            <div id="simceControls" class="examFields"></div>
+            <label class="onlyScores"><input type="checkbox" id="scoredOnly">Solo con puntaje</label>
+            <span id="scaleNote" hidden></span>
+          </div>
+          <div id="mapStatus" role="status" hidden></div>
+          <div class="canvas">
+            <div id="map" aria-label="Mapa interactivo de colegios de Chile"></div>
+            <div class="mapButtons">
+              <button id="expand" title="Ampliar mapa" aria-label="Ampliar mapa"><i data-icon="expand"></i></button>
+              <button id="fit" title="Encuadrar todos los resultados" aria-label="Encuadrar todos los resultados"><i data-icon="frame"></i></button>
+            </div>
+            <button id="inBounds" hidden>Buscar en esta zona</button>
+            <div id="mapMessage" hidden></div>
+          </div>
+          <div id="legend" aria-label="Leyenda"></div>
+          <div class="mapFoot"><span id="coverage"></span><span id="groupHint">Los círculos agrupan colegios. Pulsa para acercarte.</span></div>
+        </section>
+        <div id="nearby" hidden>
+          <button id="centerRef" title="Centrar en el punto de referencia"><i data-icon="target"></i><span id="originLabel">Punto de referencia</span></button>
+          <label>Radio<select id="radius" aria-label="Radio desde el punto">
+            <option value="0">Sin límite</option><option value="500">500 m</option><option value="1000">1 km</option>
+            <option value="2000">2 km</option><option value="3000" selected>3 km</option><option value="5000">5 km</option>
+            <option value="10000">10 km</option><option value="20000">20 km</option><option value="50000">50 km</option>
+          </select></label>
+          <span>Distancias en línea recta</span>
+          <button class="icon" id="removeRef" aria-label="Quitar ubicación" title="Quitar ubicación"><i data-icon="x"></i></button>
+        </div>
+        <div id="cardTools">
+          <h3 id="listTitle">Resultados</h3>
+          <label class="sort"><i data-icon="sort"></i><select id="order" aria-label="Ordenar colegios">
+            <option value="az">Nombre A-Z</option><option value="za">Nombre Z-A</option>
+            <option value="low">Menor mensualidad</option><option value="high">Mayor mensualidad</option>
+            <option value="size">Más estudiantes</option>
+            <option value="near" hidden id="nearSort">Más cercanos</option>
+          </select></label>
+        </div>
+        <div id="cards"></div>
+        <nav id="pages" aria-label="Páginas de resultados"></nav>
+      </section>
+    </div>
+  </main>
+  <footer><div class="wrap">ColegiosCL <a href="https://datosabiertos.mineduc.cl/directorio-de-establecimientos-educacionales/" target="_blank" rel="noopener">Directorio oficial del Mineduc · 2026</a></div></footer>
+  <dialog id="detail" aria-labelledby="schoolName"></dialog>
+  <div id="acDock" hidden>
+    <button data-open-academic><i data-icon="compare"></i><span id="acCount" aria-live="polite"></span></button>
+    <button id="acClear" aria-label="Vaciar comparación" title="Vaciar comparación"><i data-icon="x"></i></button>
+  </div>
+  <dialog id="academic" aria-labelledby="acTitle">
+    <div class="acTop">
+      <h2 id="acTitle"><i data-icon="compare"></i>Comparador académico</h2>
+      <button class="acBack" id="acClose" autofocus><i data-icon="x"></i>Volver</button>
+    </div>
+    <div id="acSchools"></div>
+    <div class="acNav" role="group" aria-label="Vista del comparador">
+      <button data-view="evolution" aria-pressed="true">Evolución</button>
+      <button data-view="strengths" aria-pressed="false">Fortalezas</button>
+      <button data-view="stability" aria-pressed="false">Estabilidad</button>
+      <button data-view="percentiles" aria-pressed="false">Percentiles</button>
+      <button data-view="trayectorias" aria-pressed="false">Trayectorias</button>
+      <button data-view="costos" aria-pressed="false">Costo y distancia</button>
+    </div>
+    <div class="acFilters">
+      <label>Prueba<select id="acExam"><option value="simce">SIMCE</option><option value="paes">PAES</option><option value="pdt">PDT</option><option value="psu">PSU</option></select></label>
+      <div class="examFields" id="acFields"></div>
+      <label>Mediciones<select id="acPeriod"></select></label>
+      <label hidden>Egreso de IV medio<select id="acCohort"></select></label>
+      <label hidden>Área<select id="acArea"><option value="mate">Matemática</option><option value="lect">Lectura</option></select></label>
+      <label id="acRefLabel">Referencia<select id="acRef"></select></label>
+    </div>
+    <div id="acStatus" role="status"></div>
+    <div id="acBody"></div>
+    <div id="acMethod"></div>
+  </dialog>
+  <dialog id="acLocation" aria-labelledby="acLocationTitle">
+    <button class="close icon" aria-label="Cerrar mapa"><i data-icon="x"></i></button>
+    <h2 id="acLocationTitle">Punto de partida</h2>
+    <p class="note">Marca un punto en el mapa o mueve la chincheta. Se usará solo en el comparador.</p>
+    <div id="acLocationMap" aria-label="Mapa para marcar el punto de partida"></div>
+    <p class="note" hidden id="acStreetWarning">No se pudieron cargar todas las calles. Puedes usar los colegios como referencia.</p>
+    <div class="acPickerFoot"><button class="link" id="acCenter">Usar centro del mapa</button><button class="primary" id="acLocate">Confirmar punto</button></div>
+  </dialog>
+  <dialog id="acPicker" aria-labelledby="acPickerTitle">
+    <button class="close icon" aria-label="Cerrar selección"><i data-icon="x"></i></button>
+    <h2 id="acPickerTitle">Elegir colegios</h2>
+    <p class="note">Selecciona hasta cinco. Tus guardados se conservan.</p>
+    <div id="acChosen"></div>
+    <input type="search" id="acSearch" aria-label="Buscar colegios para comparar" placeholder="Nombre, comuna o RBD">
+    <div id="acSources" role="group" aria-label="Dónde buscar">
+      <button data-source="saved">Guardados</button><button data-source="all">Todos</button>
+    </div>
+    <div id="acResults"></div>
+    <div class="acPickerFoot"><span id="acLimit" role="status"></span><button class="primary" id="acStart">Comparar</button></div>
+  </dialog>
+  <dialog id="compare" aria-labelledby="compareName">
+    <div class="cmpHeader">
+      <div><span class="cmpCaption">Comparación de puntajes</span><h2 id="compareName"></h2><p id="compareMeta"></p></div>
+      <button id="acFromZone" class="compareAction">Comparar con otros</button>
+      <button id="compareBack" autofocus><i data-icon="x"></i>Volver</button>
+    </div>
+    <div class="cmpControls">
+      <label>Prueba<select id="compareInstrument">
+        <option value="simce">SIMCE</option><option value="paes">PAES</option>
+        <option value="pdt">PDT</option><option value="psu">PSU</option>
+      </select></label>
+      <div class="examFields" id="compareExam"></div>
+      <label>Zona de comparación<select id="compareArea"></select></label>
+    </div>
+    <div id="compareStatus" role="status"></div>
+    <div id="compareContent">
+      <div id="compareStats" aria-live="polite"></div>
+      <div class="cmpGrid">
+        <section class="cmpPanel cmpGeo">
+          <div class="cmpHead"><h3>Mapa de la zona</h3><button id="compareFit" class="link"><i data-icon="frame"></i>Encuadrar</button></div>
+          <div class="cmpCanvas"><div id="compareMap" aria-label="Colegios de la comparación"></div>
+            <button id="useView" hidden>Usar esta zona</button>
+            <span id="compareMapNote" hidden></span>
+          </div>
+          <div class="cmpKey"><span>Seleccionado</span><span>Misma dependencia</span><span>Otras</span></div>
+        </section>
+        <section class="cmpPanel cmpList">
+          <div class="cmpHead"><h3 id="compareCount">Colegios de la zona</h3>
+            <label><input id="sameOnly" type="checkbox">Misma dependencia</label></div>
+          <div class="cmpScroll" tabindex="0" aria-label="Puntajes por colegio">
+            <table><thead><tr><th><button data-sort="name">Colegio</button></th><th>Dependencia</th>
+              <th><button data-sort="score">Puntaje</button></th><th title="Puntaje seleccionado menos el de la fila">Diferencia</th></tr></thead>
+            <tbody id="compareRows"></tbody></table>
+          </div>
+          <div class="cmpTableHint">Selecciona otro colegio en la tabla o en el mapa para compararlo.</div>
+        </section>
+        <section class="cmpPanel cmpPlot"><div class="cmpHead"><h3>Distribución de puntajes</h3><span id="comparePopulation"></span></div>
+          <div id="compareChart"></div>
+        </section>
+        <section class="cmpPanel cmpGroups"><div class="cmpHead"><h3>Promedios por dependencia en la zona</h3></div>
+          <table><thead><tr><th>Dependencia</th><th>Colegios</th><th>Promedio</th><th>Diferencia</th></tr></thead>
+            <tbody id="compareGroups"></tbody></table>
+        </section>
+      </div>
+      <p id="compareMethod"></p>
+    </div>
+  </dialog>
+  <dialog id="info" aria-labelledby="infoTitle">
+    <button class="icon close" aria-label="Cerrar"><i data-icon="x"></i></button>
+    <h2 id="infoTitle">Sobre los datos</h2>
+    <p>Este directorio independiente reúne los 12.004 establecimientos en funcionamiento que registra el Mineduc en 2026, incluidas las escuelas especiales y de adultos.</p>
+    <h3>¿Qué significan los valores?</h3>
+    <p>La matrícula y la mensualidad son tramos en pesos chilenos declarados por cada establecimiento. «Sin información» indica que el dato se desconoce. Los cobros adicionales pueden variar por curso y año. Confirma los montos vigentes con el colegio.</p>
+    <h3>Estudiantes y niveles</h3>
+    <p>El total de estudiantes y los niveles corresponden a la matrícula registrada al 30 de abril de 2026. El directorio incluye establecimientos sin matrícula registrada. Las ubicaciones son referenciales.</p>
+    <h3>Guardados</h3><p>Los colegios que marques con el corazón se guardan solo en este navegador.</p>
+    <h3>Sitios y redes sociales</h3><p>La revisión es parcial. Las redes se obtienen de los sitios de los colegios. Cuando hay un enlace directo al establecimiento en Google Maps, se indica su fuente. Una búsqueda por nombre puede devolver varios lugares.</p>
+    <h3>PAES, PDT y PSU</h3>
+    <p>En «Mostrar por» elige «Puntaje PAES», «Puntaje PDT» o «Puntaje PSU». El mapa muestra inicialmente los colegios con puntaje. Desmarca «Solo con puntaje» para ver también los que no tienen resultados. El año identifica el proceso de admisión. El promedio de las obligatorias incluye solo a quienes rindieron ambas pruebas en la convocatoria regular. Cada prueba individual puede tener una cantidad distinta de participantes.</p>
+    <p>Calculamos los promedios por RBD para egresados regulares de la promoción del año. Excluimos registros sin RBD disponible y ocultamos los promedios de grupos con menos de cinco personas. Los resultados describen a quienes rindieron las pruebas y no miden la calidad del colegio.</p>
+    <p>La serie cubre PSU de 2010 a 2020, PDT de 2021 a 2022 y PAES de 2023 a 2026. Cada prueba tiene su propio historial. Las ubicaciones corresponden al directorio vigente. <a href="https://portal-transparencia.demre.cl/portal-base-datos" target="_blank" rel="noopener">Datos abiertos DEMRE 2010–2026</a>.</p>
+    <h3>Resultados SIMCE</h3>
+    <p>En «Mostrar por» elige «Puntaje SIMCE» y selecciona año, curso y asignatura. Los colores son intervalos definidos para el mapa. El número de cada grupo cuenta colegios. En la ficha, pulsa un año del historial para consultarlo.</p>
+    <p>Los resultados de la <a href="https://informacionestadistica.agenciaeducacion.cl/" target="_blank" rel="noopener">Agencia de Calidad de la Educación</a> se asocian por RBD a los colegios del directorio actual. Las ubicaciones son las de 2026. Se muestran las aplicaciones disponibles entre 1988 y 2025. Las escalas anteriores a 1998 y las de Inglés se muestran por separado. Los guiones indican que no hay un puntaje utilizable.</p>
+    <h3>Mapa y distancia</h3><p>El mapa abre en Santiago. Usa los filtros para explorar otra zona. Las distancias son en línea recta desde tu punto hasta las coordenadas referenciales del Mineduc. No representan recorridos por calles ni tiempos de viaje.</p>
+    <p>El punto de referencia se usa en esta pestaña y no se guarda en la ficha compartida. El mapa descarga las calles de OpenStreetMap para la zona visible. Los colegios sin coordenadas siguen en el listado salvo al filtrar por radio o zona del mapa.</p>
+    <a class="link" href="https://datosabiertos.mineduc.cl/directorio-de-establecimientos-educacionales/" target="_blank" rel="noopener">Consultar el directorio oficial del Mineduc</a>
+  </dialog>
+  <dialog id="drawer" aria-label="Filtros de búsqueda"></dialog>
+  <div id="toast" role="status" hidden></div>
+  <noscript>Activa JavaScript para buscar en el directorio.</noscript>
+</body>
+</html>
