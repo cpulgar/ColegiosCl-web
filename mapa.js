@@ -1,5 +1,14 @@
 'use strict';
 
+function buildSchoolIndex(features,categories,radius){
+  return new Supercluster({maxZoom:19,radius,
+    map:props=>({counts:categories.map((_,i)=>Number(i===props.category))}),
+    // Supercluster copia las propiedades de forma superficial. Cada nivel necesita
+    // su propio arreglo para no alterar la distribución de los grupos hijos.
+    reduce:(a,b)=>{a.counts=a.counts.map((n,i)=>n+b.counts[i])}
+  }).load(features);
+}
+
 // Todos los cálculos de proximidad se realizan localmente, en metros.
 function createAtlas() {
   const panel=$('atlas'), near=$('nearby'), metric=$('metric'), radius=$('radius');
@@ -161,10 +170,7 @@ function createAtlas() {
       properties:{id:c.id,category:current.key(c)}}));
     // Supercluster usa un extent de 512 y las teselas de Leaflet miden 256 px.
     // Reservar el ancho de un pin con decimal al agrupar los puntajes de admisión.
-    index=new Supercluster({maxZoom:19,radius:scoreMetric()===admision?100:82,
-      map:props=>({counts:categories.map((_,i)=>Number(i===props.category))}),
-      reduce:(a,b)=>{for(let i=0;i<a.counts.length;i++) a.counts[i]+=b.counts[i];}
-    }).load(features);
+    index=buildSchoolIndex(features,categories,scoreMetric()===admision?100:82);
     dirty=false;
     if(needsFit){
       map.off('moveend',draw);
